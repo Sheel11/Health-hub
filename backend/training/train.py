@@ -1,17 +1,7 @@
 import joblib
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 from sklearn.utils import shuffle
-from sklearn.model_selection import train_test_split , KFold , cross_val_score,GridSearchCV
-from sklearn.svm import SVC  
-from sklearn.metrics import recall_score ,accuracy_score , confusion_matrix , f1_score
 from sklearn.linear_model import LogisticRegression
-from sklearn.naive_bayes import GaussianNB
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.ensemble import RandomForestClassifier , GradientBoostingClassifier , ExtraTreesClassifier
-from sklearn.ensemble import BaggingClassifier , AdaBoostClassifier , VotingClassifier
 from sklearn.preprocessing import LabelEncoder
 from training.train_utils import DATA_FILE_PATH , SYMPTOM_DESCRIPTION_FILE_PATH , SYMPTOM_PRECAUTION_FILE_PATH
 
@@ -69,7 +59,7 @@ le = LabelEncoder()
 y_train = le.fit_transform(y_train)
 y_test = le.transform(y_test)
 
-model = ExtraTreesClassifier()
+model = LogisticRegression()
 model.fit(X_train , y_train)
 
-joblib.dump(model , 'ExtraTrees.joblib')
+joblib.dump(model , 'LogisticRegression.joblib')
